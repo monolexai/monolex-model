@@ -1,0 +1,4 @@
+/target/
+/.monogram/
+*.model.lock
+.DS_Store

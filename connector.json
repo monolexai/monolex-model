@@ -1,0 +1,70 @@
+{
+  "$schema": "https://connectorjson.org/schema/3.0",
+  "connector": "3.0",
+  "name": "monolex-model",
+  "description": "The isolated offline work model. Reads and projections share the CLI core; apply changes only the explicit model file and never a native execution.",
+  "calls": {
+    "commands": {
+      "tool": "monolex-model", "min_version": "0.3.0",
+      "description": "Read the real CLI command catalog.",
+      "argv": ["--json", "commands"],
+      "intent": "read", "timeout_s": 15, "max_output": 8388608,
+      "expect": {"/schema": "monolex-model.result.v1", "/outcome": "ok"},
+      "answer": {"pointer": "/answer"},
+      "exit": {"0": "ok", "1": "refused", "2": "refused", "3": "indeterminate"}
+    },
+    "read": {
+      "tool": "monolex-model", "min_version": "0.3.0",
+      "description": "Read the same explicit model after an uncertain apply; compare its revision/state before deciding any next change.",
+      "params": {"state": {"type": "string", "path": "file"}},
+      "argv": ["--state", "{state}", "--json", "state", "show"],
+      "intent": "read", "timeout_s": 15, "max_output": 8388608,
+      "expect": {"/schema": "monolex-model.result.v1", "/outcome": "ok"},
+      "answer": {"pointer": "/answer"},
+      "exit": {"0": "ok", "1": "refused", "2": "refused", "3": "indeterminate"}
+    },
+    "display": {
+      "tool": "monolex-model", "min_version": "0.3.0",
+      "description": "Project the one active View into cells without writing data or selecting a native target.",
+      "params": {
+        "state": {"type": "string", "path": "file"},
+        "cols": {"type": "integer", "minimum": 0, "maximum": 65535, "default": 120},
+        "rows": {"type": "integer", "minimum": 0, "maximum": 65535, "default": 40}
+      },
+      "argv": ["--state", "{state}", "--json", "display", "--cols", "{cols}", "--rows", "{rows}"],
+      "intent": "read", "timeout_s": 15, "max_output": 8388608,
+      "expect": {"/schema": "monolex-model.result.v1", "/outcome": "ok"},
+      "answer": {"pointer": "/answer"},
+      "exit": {"0": "ok", "1": "refused", "2": "refused", "3": "indeterminate"}
+    },
+    "plan": {
+      "tool": "monolex-model", "min_version": "0.3.0",
+      "description": "Preview an existing JSON command-array file through the core without publishing state.",
+      "params": {
+        "state": {"type": "string", "path": "file"},
+        "commands": {"type": "string", "path": "file"},
+        "cols": {"type": "integer", "minimum": 0, "maximum": 65535, "default": 120},
+        "rows": {"type": "integer", "minimum": 0, "maximum": 65535, "default": 40}
+      },
+      "argv": ["--state", "{state}", "--json", "preview", "--file", "{commands}", "--cols", "{cols}", "--rows", "{rows}"],
+      "intent": "read", "timeout_s": 15, "max_output": 8388608,
+      "expect": {"/schema": "monolex-model.result.v1", "/outcome": "ok"},
+      "answer": {"pointer": "/answer"},
+      "exit": {"0": "ok", "1": "refused", "2": "refused", "3": "indeterminate"}
+    },
+    "apply": {
+      "tool": "monolex-model", "min_version": "0.3.0",
+      "description": "Apply the reviewed JSON command array using the public batch command and an explicit original revision. An uncertain result is followed by read, never a blind retry.",
+      "params": {
+        "state": {"type": "string", "path": "file"},
+        "commands": {"type": "string", "path": "file"},
+        "revision": {"type": "integer", "minimum": 0}
+      },
+      "argv": ["--state", "{state}", "--json", "--expect-revision", "{revision}", "batch", "--file", "{commands}"],
+      "intent": "write", "timeout_s": 60, "max_output": 8388608,
+      "expect": {"/schema": "monolex-model.result.v1", "/outcome": "ok"},
+      "answer": {"pointer": "/answer"},
+      "exit": {"0": "ok", "1": "refused", "2": "refused", "3": "indeterminate"}
+    }
+  }
+}

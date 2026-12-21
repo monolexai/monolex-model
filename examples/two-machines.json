@@ -1,0 +1,169 @@
+[
+  {
+    "op": "project.create",
+    "id": "p",
+    "name": "Monolex experiment"
+  },
+  {
+    "op": "workspace.register",
+    "id": "mac-work",
+    "name": "Mac work",
+    "source": {
+      "machine": "mac",
+      "owner": "ordinary",
+      "topology": "native",
+      "native_workspace": "workspace-1"
+    }
+  },
+  {
+    "op": "workspace.register",
+    "id": "win-work",
+    "name": "Windows work",
+    "source": {
+      "machine": "windows",
+      "owner": "dev-c",
+      "topology": "native",
+      "native_workspace": "workspace-1"
+    }
+  },
+  {
+    "op": "project.link_workspace",
+    "project": "p",
+    "workspace": "mac-work"
+  },
+  {
+    "op": "project.link_workspace",
+    "project": "p",
+    "workspace": "win-work"
+  },
+  {
+    "op": "tab.register",
+    "id": "a",
+    "workspace": "mac-work",
+    "title": "Claude",
+    "kind": "terminal"
+  },
+  {
+    "op": "tab.register",
+    "id": "b",
+    "workspace": "win-work",
+    "title": "Codex",
+    "kind": "terminal"
+  },
+  {
+    "op": "tab.register",
+    "id": "c",
+    "workspace": "win-work",
+    "title": "Shell",
+    "kind": "terminal"
+  },
+  {
+    "op": "tab.bind",
+    "id": "a",
+    "binding": {
+      "kind": "pty",
+      "system": "sample",
+      "native_id": "pane-1"
+    }
+  },
+  {
+    "op": "tab.bind",
+    "id": "b",
+    "binding": {
+      "kind": "pty",
+      "system": "sample",
+      "native_id": "pane-1"
+    }
+  },
+  {
+    "op": "tab.bind",
+    "id": "c",
+    "binding": {
+      "kind": "pty",
+      "system": "sample",
+      "native_id": "pane-2"
+    }
+  },
+  {
+    "op": "group.create",
+    "id": "development",
+    "name": "Development"
+  },
+  {
+    "op": "group.create",
+    "id": "review",
+    "name": "Review"
+  },
+  {
+    "op": "group.add",
+    "group": "development",
+    "member": {
+      "kind": "tab",
+      "id": "a"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "development",
+    "member": {
+      "kind": "group",
+      "id": "review"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "review",
+    "member": {
+      "kind": "tab",
+      "id": "b"
+    }
+  },
+  {
+    "op": "group.add",
+    "group": "review",
+    "member": {
+      "kind": "tab",
+      "id": "c"
+    }
+  },
+  {
+    "op": "project.link_group",
+    "project": "p",
+    "group": "development"
+  },
+  {
+    "op": "view.create",
+    "id": "main",
+    "name": "Main",
+    "selection": {
+      "kind": "group",
+      "id": "development"
+    }
+  },
+  {
+    "op": "layout.set",
+    "view": "main",
+    "layout": {
+      "kind": "split",
+      "axis": "horizontal",
+      "ratio_millis": 600,
+      "first": {
+        "kind": "tab",
+        "tab": "a"
+      },
+      "second": {
+        "kind": "split",
+        "axis": "vertical",
+        "ratio_millis": 500,
+        "first": {
+          "kind": "tab",
+          "tab": "b"
+        },
+        "second": {
+          "kind": "tab",
+          "tab": "c"
+        }
+      }
+    }
+  }
+]

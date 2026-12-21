@@ -1,0 +1,341 @@
+{
+  "schema_version": 2,
+  "revision": 2,
+  "projects": {
+    "p": {
+      "id": "p",
+      "name": "Monolex 샘플 프로젝트",
+      "workspaces": [
+        "mac",
+        "win"
+      ],
+      "groups": [
+        "dev"
+      ]
+    }
+  },
+  "workspaces": {
+    "mac": {
+      "id": "mac",
+      "name": "Mac 개발",
+      "source": {
+        "machine": "mac",
+        "owner": "sample",
+        "topology": "native",
+        "native_workspace": "work"
+      }
+    },
+    "win": {
+      "id": "win",
+      "name": "Windows 개발",
+      "source": {
+        "machine": "windows",
+        "owner": "sample",
+        "topology": "native",
+        "native_workspace": "work"
+      }
+    }
+  },
+  "tabs": {
+    "a": {
+      "id": "a",
+      "workspace": "mac",
+      "title": "API 구현",
+      "kind": "terminal",
+      "bindings": [
+        {
+          "kind": "pty",
+          "system": "sample",
+          "native_id": "pty-a"
+        }
+      ]
+    },
+    "b": {
+      "id": "b",
+      "workspace": "mac",
+      "title": "API 검토",
+      "kind": "conversation",
+      "bindings": [
+        {
+          "kind": "conversation",
+          "system": "sample",
+          "native_id": "chat-b"
+        }
+      ]
+    },
+    "c": {
+      "id": "c",
+      "workspace": "win",
+      "title": "UI 구현",
+      "kind": "terminal",
+      "bindings": [
+        {
+          "kind": "pty",
+          "system": "sample",
+          "native_id": "pty-c"
+        }
+      ]
+    },
+    "d": {
+      "id": "d",
+      "workspace": "win",
+      "title": "UI 문서",
+      "kind": "document",
+      "bindings": [
+        {
+          "kind": "document",
+          "system": "sample",
+          "native_id": "doc-d"
+        }
+      ]
+    }
+  },
+  "groups": {
+    "api": {
+      "id": "api",
+      "name": "API",
+      "purpose": "",
+      "members": [
+        {
+          "kind": "tab",
+          "id": "a"
+        },
+        {
+          "kind": "tab",
+          "id": "b"
+        }
+      ]
+    },
+    "dev": {
+      "id": "dev",
+      "name": "개발",
+      "purpose": "",
+      "members": [
+        {
+          "kind": "group",
+          "id": "api"
+        },
+        {
+          "kind": "group",
+          "id": "ui"
+        }
+      ]
+    },
+    "ui": {
+      "id": "ui",
+      "name": "UI",
+      "purpose": "",
+      "members": [
+        {
+          "kind": "tab",
+          "id": "c"
+        },
+        {
+          "kind": "tab",
+          "id": "d"
+        }
+      ]
+    }
+  },
+  "views": {
+    "main": {
+      "id": "main",
+      "name": "개발 구조",
+      "selection": {
+        "kind": "group",
+        "id": "dev"
+      },
+      "hidden": [],
+      "layout": {
+        "kind": "scope",
+        "subject": {
+          "kind": "group",
+          "id": "dev"
+        },
+        "content": {
+          "kind": "split",
+          "axis": "horizontal",
+          "ratio_millis": 500,
+          "first": {
+            "kind": "scope",
+            "subject": {
+              "kind": "group",
+              "id": "api"
+            },
+            "content": {
+              "kind": "tab",
+              "tab": "b"
+            }
+          },
+          "second": {
+            "kind": "scope",
+            "subject": {
+              "kind": "group",
+              "id": "ui"
+            },
+            "content": {
+              "kind": "split",
+              "axis": "vertical",
+              "ratio_millis": 500,
+              "first": {
+                "kind": "split",
+                "axis": "horizontal",
+                "ratio_millis": 500,
+                "first": {
+                  "kind": "tab",
+                  "tab": "c"
+                },
+                "second": {
+                  "kind": "tab",
+                  "tab": "a"
+                }
+              },
+              "second": {
+                "kind": "tab",
+                "tab": "d"
+              }
+            }
+          }
+        }
+      },
+      "focus": "a",
+      "policy": {
+        "filters": [],
+        "grouping": [],
+        "folded": [],
+        "structural": false
+      }
+    },
+    "project": {
+      "id": "project",
+      "name": "프로젝트 기준",
+      "selection": {
+        "kind": "project",
+        "id": "p"
+      },
+      "hidden": [],
+      "layout": {
+        "kind": "scope",
+        "subject": {
+          "kind": "project",
+          "id": "p"
+        },
+        "content": {
+          "kind": "split",
+          "axis": "horizontal",
+          "ratio_millis": 500,
+          "first": {
+            "kind": "scope",
+            "subject": {
+              "kind": "workspace",
+              "id": "mac"
+            },
+            "content": {
+              "kind": "split",
+              "axis": "vertical",
+              "ratio_millis": 500,
+              "first": {
+                "kind": "tab",
+                "tab": "a"
+              },
+              "second": {
+                "kind": "tab",
+                "tab": "b"
+              }
+            }
+          },
+          "second": {
+            "kind": "scope",
+            "subject": {
+              "kind": "workspace",
+              "id": "win"
+            },
+            "content": {
+              "kind": "split",
+              "axis": "vertical",
+              "ratio_millis": 500,
+              "first": {
+                "kind": "tab",
+                "tab": "c"
+              },
+              "second": {
+                "kind": "tab",
+                "tab": "d"
+              }
+            }
+          }
+        }
+      },
+      "focus": "a",
+      "policy": {
+        "filters": [],
+        "grouping": [],
+        "folded": [],
+        "structural": true
+      }
+    }
+  },
+  "tags": {
+    "backend": {
+      "id": "backend",
+      "name": "백엔드"
+    },
+    "frontend": {
+      "id": "frontend",
+      "name": "프론트"
+    },
+    "review": {
+      "id": "review",
+      "name": "검토"
+    },
+    "urgent": {
+      "id": "urgent",
+      "name": "긴급"
+    }
+  },
+  "taggings": [
+    {
+      "subject": {
+        "kind": "tab",
+        "id": "a"
+      },
+      "tag": "urgent"
+    },
+    {
+      "subject": {
+        "kind": "tab",
+        "id": "b"
+      },
+      "tag": "review"
+    },
+    {
+      "subject": {
+        "kind": "tab",
+        "id": "c"
+      },
+      "tag": "urgent"
+    },
+    {
+      "subject": {
+        "kind": "tab",
+        "id": "d"
+      },
+      "tag": "review"
+    },
+    {
+      "subject": {
+        "kind": "group",
+        "id": "api"
+      },
+      "tag": "backend"
+    },
+    {
+      "subject": {
+        "kind": "group",
+        "id": "ui"
+      },
+      "tag": "frontend"
+    }
+  ],
+  "active_view": "main"
+}

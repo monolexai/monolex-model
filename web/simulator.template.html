@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Monolex 모델 데모 · 한 작업, 한 표시 자리</title><style>/*__STYLE__*/</style>
+</head><body>
+<header class="page-header"><div><h1>한 작업, 한 표시 자리</h1><p>관계와 태그로 찾고, 같은 작업을 옮기고 펼칩니다.</p></div><div class="header-actions"><button id="export" disabled>JSON 내보내기</button><label class="button file-label">JSON 불러오기<input id="import" type="file" accept="application/json,.json" disabled></label><button id="reset" disabled>예제 처음부터</button></div></header>
+<div class="scope"><strong>실제 앱·기기·PTY 연결 없음</strong><span>CLI와 같은 Rust 코어가 관계·배치·셀 크기를 계산합니다. 출력은 설명용 샘플입니다.</span><span id="engine" role="status">엔진 준비 중</span></div>
+<main>
+<section class="guide"><div><span id="guide-step">안내</span><h2 id="guide-title">Rust 모델을 준비하고 있습니다</h2><p id="guide-copy">화면은 하나의 활성 View에서 계산한 배치표만 그립니다.</p></div><div><button id="next" class="primary" disabled>다음 동작</button><button id="guide-reset" disabled>안내 다시 시작</button></div></section>
+<div class="app">
+<aside class="sidebar">
+  <div class="side-head"><strong>구조와 보기</strong><span id="registered-count"></span></div>
+  <label>활성 View<select id="active-view" disabled></select></label>
+  <label>선택 범위<select id="view-scope" disabled></select></label>
+  <label>표시 기준<select id="basis" disabled></select></label>
+  <div class="side-actions"><button id="structure-reset" disabled>구조대로 배치</button><button id="clear-rules" disabled>보기 조건 지우기</button></div>
+  <div id="structure" aria-label="코어가 계산한 구조"></div>
+  <details class="editor" id="relation-editor"><summary>그룹·작업의 관계 이동</summary>
+    <label>현재 참조<select id="relation-source"></select></label><label>목적지<select id="relation-target"></select></label>
+    <button id="relation-apply">이 참조 연결/이동</button><p class="hint">하위 Group을 Workspace에 놓으면 현재 하위 참조를 유지하고 root 연결을 추가합니다. 원래 실행 출처는 유지됩니다.</p>
+  </details><button id="destination-view" hidden></button>
+  <details class="editor" open><summary>태그 붙이기</summary>
+    <label>대상<select id="tag-subject" disabled></select></label>
+    <div id="attached-tags" class="tag-chips"></div>
+    <form id="attach-form"><label>태그<select id="tag-choice" disabled></select></label><button id="attach" disabled>붙이기</button></form>
+    <form id="new-tag-form"><label>새 태그 이름<input id="new-tag-name" maxlength="100" placeholder="예: 출시" disabled></label><button id="new-tag" disabled>만들고 붙이기</button></form>
+  </details>
+  <details class="editor"><summary>범위별 필터</summary>
+    <form id="filter-form"><label>적용 범위<select id="filter-scope" disabled></select></label><div id="filter-tags" class="check-tags"></div><label class="check"><input id="branch-filter" type="checkbox">태그가 붙은 묶음의 하위도 포함</label><button id="apply-filter" disabled>이 범위에 적용</button></form>
+    <div id="filter-list" class="rule-list"></div>
+  </details>
+  <details class="editor"><summary>하위에서 태그로 묶기</summary>
+    <form id="group-form"><label>묶을 범위<select id="group-scope" disabled></select></label><div id="group-tags" class="check-tags"></div><button id="apply-group" disabled>선택한 태그로 묶기</button></form>
+    <div id="group-list" class="rule-list"></div>
+  </details>
+  <details class="editor"><summary>표시에서 숨긴 작업</summary><div id="hidden-list"></div></details>
+</aside>
+<section class="display-panel" aria-label="단일 활성 화면">
+  <div class="display-controls"><span id="display-count"></span><div><button id="wide" disabled>자동 폭</button><button id="narrow" disabled>좁게 40칸</button><label>높이 <input id="rows" type="number" min="0" max="80" value="36" disabled> 칸</label><button id="layout-mode" disabled>배치 모드</button></div></div>
+  <div id="stage-host"><div id="canvas" class="canvas" tabindex="0" aria-label="모델 배치 화면"></div></div>
+  <p id="projection-notices" role="status"></p><div class="display-footer"><span id="mode-label">일반 선택</span><span id="canvas-label"></span></div>
+  <div class="manual-layout"><label>작업<select id="move-tab" disabled></select></label><label>기준 작업<select id="target-tab" disabled></select></label><button id="place-right" disabled>오른쪽 배치</button><button id="place-below" disabled>아래 배치</button><button id="swap" disabled>자리 교환</button><button id="detach" disabled>새 View로 이동</button></div>
+  <details class="layout-actions"><summary>겹쳐 보기·확대·다른 보기로 이동</summary>
+    <label>이동할 표시 영역<select id="context-move"></select></label><button id="context-move-start">영역 배치 시작</button>
+    <label>겹칠 작업<select id="stack-tabs" multiple size="4"></select></label><button id="stack-apply">선택한 작업만 겹쳐 보기</button>
+    <button id="zoom">선택 작업 크게</button><button id="zoom-reset">원래 표시 크기</button>
+    <label>옮길 View<select id="transfer-view"></select></label><button id="transfer">옮기고 열기</button>
+  </details><p class="hint">작업 이름은 자신의 Workzone 맨 아래에 있습니다. 그 이름이나 sidebar 작업을 다른 본문에 끌어 놓으면 같은 작업의 자리를 옮깁니다. 스트림 상단에는 탭라인을 두지 않습니다.</p>
+  <details class="help"><summary>키보드 조작</summary><p>배치 모드 버튼 또는 <kbd>Ctrl+\</kbd> 뒤 <kbd>g</kbd> · 화살표: 배치 대상 탐색 (입력 포커스 유지) · <kbd>m</kbd>: 이동 시작 · 화살표: 목표 선택 · <kbd>Tab</kbd>: 오른쪽/아래/왼쪽/위 · <kbd>Enter</kbd>: 반영 · <kbd>Esc</kbd>: 취소/모드 나가기 · <kbd>Ctrl+C</kbd>: 같은 취소 · <kbd>r</kbd>: divider 조절 · <kbd>+</kbd>/<kbd>-</kbd>: 비율 변경. 이름/JSON 입력 칸에서는 문자를 가로채지 않습니다. 이 데모는 native TUI 키 입력을 전송하지 않습니다.</p></details>
+</section>
+</div>
+<section class="result"><div><h2>이번 동작</h2><p id="status" role="status" aria-live="polite">준비 중</p></div><div id="invariants"></div><div class="evidence"><details><summary>보낸 명령</summary><pre id="command-json"></pre></details><details><summary>현재 상태</summary><pre id="state-json"></pre></details><details><summary>core 이동 후보</summary><pre id="preview-json"></pre></details><details><summary>가져오기 보고서</summary><pre id="migration-json"></pre></details><details><summary>표시 자리와 크기</summary><pre id="frame-json"></pre></details></div></section>
+<details class="raw"><summary>CLI와 같은 JSON 명령</summary><textarea id="raw" rows="5" spellcheck="false" aria-label="모델 명령 JSON">{"op":"view.focus","view":"main","tab":"a"}</textarea><button id="raw-run" disabled>코어에 적용</button><p class="hint">단일 명령 또는 명령 배열을 넣습니다. 실패하면 상태를 바꾸지 않습니다. snapshot v1/v2는 원본을 보존하는 v3 가져오기 경로로 변환되며 표시 정규화 내역을 보고합니다.</p></details>
+<footer class="page-footer"><span>독립 모델 v0.3 · 상태 schema 3 · 현재 본문의 크기를 작업 ID별 한 번만 계산</span><details><summary>실행 엔진·출처</summary><pre id="build-info"></pre></details></footer>
+</main><noscript>JavaScript와 WebAssembly를 지원하는 브라우저에서 여세요.</noscript>
+<script id="seed-data" type="application/json">/*__SEED__*/</script>
+<script id="build-data" type="application/json">/*__META__*/</script>
+<script id="model-wasm" type="application/octet-stream">/*__WASM__*/</script>
+<script>/*__SCRIPT__*/</script>
+</body></html>

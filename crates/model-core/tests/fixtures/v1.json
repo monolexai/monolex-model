@@ -1,0 +1,8 @@
+{
+  "schema_version":1,"revision":7,
+  "projects":{"p":{"id":"p","name":"Legacy Project","workspaces":["source"],"groups":["g"]}},
+  "workspaces":{"source":{"id":"source","name":"Original source","source":{"machine":"host","owner":"owner","topology":"native","native_workspace":"workspace"}}},
+  "tabs":{"work":{"id":"work","workspace":"source","title":"작업 界","kind":"terminal","bindings":[{"kind":"pty","system":"sample","native_id":"pane"}]}},
+  "groups":{"g":{"id":"g","name":"Legacy Group","purpose":"","members":[{"kind":"tab","id":"work"}]}},
+  "views":{"v":{"id":"v","name":"Legacy View","selection":{"kind":"group","id":"g"},"hidden":[],"layout":{"kind":"tab","tab":"work"},"focus":"work"}}
+}

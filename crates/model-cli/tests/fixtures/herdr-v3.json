@@ -1,0 +1,24 @@
+{
+  "version": 3,
+  "workspaces": [
+    {
+      "id": "workspace-a", "custom_name": "Development", "identity_cwd": "/example/repo-a",
+      "public_pane_numbers": {"31": 1, "59": 2}, "next_public_pane_number": 3,
+      "public_tab_numbers": [4, 9], "next_public_tab_number": 10,
+      "tabs": [
+        {"custom_name": "Review", "layout": {"Split": {"direction": "Horizontal", "ratio": 0.62, "first": {"Pane": 31}, "second": {"Pane": 59}}},
+         "panes": {"31": {"cwd": "/example/repo-a"}, "59": {"cwd": "/example/repo-a"}}, "zoomed": false, "focused": 59, "root_pane": 31},
+        {"custom_name": "Shared work", "layout": {"Pane": 31}, "panes": {"31": {"cwd": "/example/repo-a"}}, "zoomed": true, "focused": 31, "root_pane": 31}
+      ], "active_tab": 1
+    },
+    {
+      "id": "workspace-b", "custom_name": null, "identity_cwd": "/example/repo-b",
+      "public_pane_numbers": {"1": 1}, "next_public_pane_number": 2,
+      "public_tab_numbers": [1], "next_public_tab_number": 2,
+      "tabs": [{"custom_name": null, "layout": {"Pane": 1}, "panes": {"1": {"cwd": "/example/repo-b"}}, "zoomed": false, "focused": 1, "root_pane": 1}],
+      "active_tab": 0
+    }
+  ],
+  "active": 0, "selected": 0, "sidebar_width": null,
+  "sidebar_section_split": null, "collapsed_space_keys": []
+}
